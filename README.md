@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+# Contador de Hidratação
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo desenvolvido em **React Native** utilizando **Expo** para a disciplina de Cross-Platform Application Development.
 
-## Get started
+## Sobre o projeto
 
-1. Install dependencies
+Este aplicativo permite registrar quantos copos de água foram consumidos durante o dia.
 
-   ```bash
-   npm install
-   ```
+### Funcionalidades
+- Mostrar o total de copos bebidos
+- Botão **+** para adicionar um copo
+- Botão **Resetar** para zerar o contador
+- Exibir a mensagem **"🏆 Meta do dia atingida!"** ao chegar em 8 copos
+- Interface estilizada com **StyleSheet**
+- Emoji 🥤 representando cada copo registrado
 
-2. Start the app
+## Tecnologias utilizadas
 
-   ```bash
-   npx expo start
-   ```
+- React Native
+- Expo
+- JavaScript
+- Hooks (`useState` e `useEffect`)
 
-In the output, you'll find options to open the app in a
+## Como executar o projeto
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. Instalar dependências
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Executar o projeto
+```bash
+npx expo start
+```
 
-## Learn more
+3. Abrir no emulador Android ou no aplicativo Expo Go.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Contexto acadêmico
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Projeto desenvolvido como exercício da **Aula 04 – Estado, Hooks & Estilização no React Native**.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## Desenvolvido por: 
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Giovanna Fernandes Pereira 
+RM: 565434
