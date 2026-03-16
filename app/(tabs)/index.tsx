@@ -1,98 +1,109 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function App() {
 
-export default function HomeScreen() {
+  const [copos, setCopos] = useState(0);
+  const [mensagem, setMensagem] = useState('');
+
+  useEffect(() => {
+    if (copos >= 8) {
+      setMensagem('🏆 Meta do dia atingida!');
+    } else {
+      setMensagem('');
+    }
+  }, [copos]);
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <Text style={styles.titulo}>💧 Hidratação</Text>
+
+      <Text style={styles.contador}>
+        {copos} copos
+      </Text>
+
+      <Text style={styles.emoji}>
+        {'🥤'.repeat(copos)}
+      </Text>
+
+      <Text style={styles.msg}>
+        {mensagem}
+      </Text>
+
+      <TouchableOpacity
+        style={styles.botaoAdicionar}
+        onPress={() => setCopos(copos + 1)}
+      >
+        <Text style={styles.textoBotao}>+ Adicionar copo</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botaoReset}
+        onPress={() => setCopos(0)}
+      >
+        <Text style={styles.textoBotao}>Resetar</Text>
+      </TouchableOpacity>
+
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+
+  container: {
+    flex: 1,
+    backgroundColor: '#0f172a',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    padding: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  titulo: {
+    fontSize: 30,
+    color: '#38bdf8',
+    fontWeight: 'bold',
+    marginBottom: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  contador: {
+    fontSize: 60,
+    color: 'white',
+    fontWeight: 'bold',
   },
+
+  emoji: {
+    fontSize: 28,
+    marginVertical: 10,
+  },
+
+  msg: {
+    fontSize: 18,
+    color: '#22c55e',
+    marginBottom: 30,
+    fontWeight: 'bold',
+  },
+
+  botaoAdicionar: {
+    backgroundColor: '#3b82f6',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 10,
+    width: 200,
+    alignItems: 'center',
+  },
+
+  botaoReset: {
+    backgroundColor: '#ef4444',
+    padding: 15,
+    borderRadius: 10,
+    width: 200,
+    alignItems: 'center',
+  },
+
+  textoBotao: {
+    color: 'white',
+    fontWeight: 'bold',
+  }
+
 });
